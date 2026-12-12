@@ -126,8 +126,9 @@ a.btn:active{transform:translateY(1px)}
 <script>
 /* ============ سنتر — ديمو شغال، كله محلي على المتصفح ============ */
 var KEY = 'sanater_demo_v1';
-var AR_D = '٠١٢٣٤٥٦٧٨٩';
-function ar(v) { return String(v).replace(/[0-9]/g, function (d) { return AR_D[+d]; }); }
+var AR_D = '٠١٢٣٤٥٦٧٨٩';   /* للإدخال العربي بس (toNum) */
+/* كل الأرقام المعروضة لاتينية: 5 العربية بتتقري صفر على الموبايل */
+function ar(v) { return String(v); }
 var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 var DAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 function money(v) { return ar(v) + ' ج.م'; }
@@ -160,9 +161,9 @@ function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&
 /* ============ بيانات تجريبية ============ */
 function seed() {
   var groups = [
-    { id: 'g1', name: '٣ ثانوي — تفاضل', day: 'الأحد والثلاثاء', time: '٥:٠٠ م', fee: 350 },
-    { id: 'g2', name: '٢ ثانوي — فيزياء', day: 'السبت والاثنين', time: '٦:٣٠ م', fee: 300 },
-    { id: 'g3', name: '١ ثانوي — رياضيات', day: 'الأربعاء', time: '٤:٠٠ م', fee: 250 }
+    { id: 'g1', name: '3 ثانوي — تفاضل', day: 'الأحد والثلاثاء', time: '5:00 م', fee: 350 },
+    { id: 'g2', name: '2 ثانوي — فيزياء', day: 'السبت والاثنين', time: '6:30 م', fee: 300 },
+    { id: 'g3', name: '1 ثانوي — رياضيات', day: 'الأربعاء', time: '4:00 م', fee: 250 }
   ];
   var raw = [
     ['محمد عبد الرحمن', 'g1', '01000000012', 1],
@@ -195,7 +196,7 @@ function seed() {
     mk('x6', 'g3', 0, { s10: 'p', s11: 'a', s12: 'p' })
   ];
   var homework = {
-    g1: { text: 'حل تمارين صفحة ٤٢ من ١ لـ ١٠ + مراجعة قوانين التفاضل' },
+    g1: { text: 'حل تمارين صفحة 42 من 1 لـ 10 + مراجعة قوانين التفاضل' },
     g2: { text: 'مسألة الفصل الثالث، وذاكر قوانين الحركة قبل الحصة' }
   };
   return { groups: groups, students: students, sessions: sessions, homework: homework, msgType: 'money', msgStudent: 's2', msgVariant: 0, hwGroup: 'g1', attGroup: 'g1', demo: true };
@@ -399,7 +400,7 @@ function renderStats() {
   document.getElementById('stats').innerHTML = html;
 }
 
-/* ============ ١) الطلاب ============ */
+/* ============ 1) الطلاب ============ */
 function renderStudents() {
   var el = document.getElementById('s-students');
   var h = '<h2>قايمة الطلاب <em>' + ar(DB.students.length) + ' طالب في ' + ar(DB.groups.length) + ' مجموعات</em></h2><div class="card">';
@@ -432,7 +433,7 @@ function renderStudents() {
   el.innerHTML = h;
 }
 
-/* ============ ٢) الحضور ============ */
+/* ============ 2) الحضور ============ */
 function renderAttend() {
   var el = document.getElementById('s-attend');
   var gid = DB.attGroup || DB.groups[0].id;
@@ -464,7 +465,7 @@ function renderAttend() {
   h += '<div class="hint">بضغطة واحدة على كل طالب. النسبة بتتحسب لوحدها وبتظهر في قايمة الطلاب.</div>';
   el.innerHTML = h;
 }
-/* ============ ٣) الواجب ============ */
+/* ============ 3) الواجب ============ */
 function hwMsgsHtml(gid) {
   var list = studentsOf(gid);
   var h = '';
@@ -486,7 +487,7 @@ function renderHomework() {
   var gid = DB.hwGroup || DB.groups[0].id;
   var g = groupOf(gid);
   var list = studentsOf(gid);
-  var quick = ['حل تمارين صفحة ٤٢ من ١ لـ ١٠', 'مراجعة الدرس اللي فات', 'امتحان قصير الحصة الجاية'];
+  var quick = ['حل تمارين صفحة 42 من 1 لـ 10', 'مراجعة الدرس اللي فات', 'امتحان قصير الحصة الجاية'];
   var h = '<h2>الواجب <em>رسالة جاهزة لكل طالب</em></h2>';
   h += '<div class="chips">' + DB.groups.map(function (x) {
     return '<button class="chip ' + (x.id === gid ? 'on' : '') + '" data-act="hw-group" data-g="' + x.id + '">' + esc(x.name) + '</button>';
@@ -502,7 +503,7 @@ function renderHomework() {
   el.innerHTML = h;
 }
 
-/* ============ ٤) الفلوس ============ */
+/* ============ 4) الفلوس ============ */
 function renderMoney() {
   var el = document.getElementById('s-money');
   var late = unpaid();
@@ -538,7 +539,7 @@ function renderMoney() {
   el.innerHTML = h;
 }
 
-/* ============ ٥) رسالة جاهزة ============ */
+/* ============ 5) رسالة جاهزة ============ */
 function renderMessage() {
   var el = document.getElementById('s-message');
   var s = studentById(DB.msgStudent) || DB.students[0];
